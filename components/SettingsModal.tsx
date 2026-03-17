@@ -58,12 +58,11 @@ const SECTION_ITEMS: Array<{
 
 const PROVIDER_INFO: Record<
   LLMProvider,
-  { description: string; keyLink: string }
+  { description: string; keyLink?: string }
 > = {
   [LLMProvider.GEMINI]: {
     description:
-      "Google-backed models with strong general-purpose and multimodal performance.",
-    keyLink: "https://aistudio.google.com/app/apikey",
+      "Gemini models with strong general-purpose and multimodal performance.",
   },
   [LLMProvider.OPENROUTER]: {
     description:
@@ -761,14 +760,16 @@ const ProviderConfig: React.FC<ProviderConfigProps> = ({
                       {testMessage}
                     </p>
                   )}
-                  <a
-                    href={info.keyLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1.5 inline-block text-[11px] text-crimson-400 transition-colors hover:text-crimson-300"
-                  >
-                    Get API key -&gt;
-                  </a>
+                  {info.keyLink && (
+                    <a
+                      href={info.keyLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1.5 inline-block text-[11px] text-crimson-400 transition-colors hover:text-crimson-300"
+                    >
+                      Get API key -&gt;
+                    </a>
+                  )}
                 </FormField>
               )}
               <FormField label="Model Name" htmlFor={`${provider}-model`}>
