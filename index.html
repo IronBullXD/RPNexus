@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎭</text></svg>"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roleplay Nexus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* Default Theme: Cyber Noir (based on original colors) */
+        --color-slate-100: 241 242 245;
+        --color-slate-200: 224 227 233;
+        --color-slate-300: 193 198 212;
+        --color-slate-400: 144 150 168;
+        --color-slate-500: 103 109 129;
+        --color-slate-600: 72 76 94;
+        --color-slate-700: 44 47 61;
+        --color-slate-800: 24 26 35;
+        --color-slate-900: 10 11 15;
+        --color-slate-950: 2 3 5;
+
+        --color-crimson-200: 254 202 202;
+        --color-crimson-300: 252 165 165;
+        --color-crimson-400: 248 113 113;
+        --color-crimson-500: 239 68 68;
+        --color-crimson-600: 220 38 38;
+        --color-crimson-700: 185 28 28;
+        --color-crimson-800: 153 27 27;
+        --color-crimson-900: 127 29 29;
+        --color-crimson-950: 89 20 20;
+
+        --color-ember-300: 253 186 116;
+        --color-ember-400: 251 146 60;
+        --color-ember-500: 249 115 22;
+        --color-ember-600: 234 88 12;
+        --color-ember-700: 194 65 12;
+        --color-ember-800: 154 52 18;
+        --color-ember-900: 124 45 18;
+        --color-ember-950: 90 31 12;
+
+        --color-sky-200: 191 219 254;
+        --color-sky-300: 147 197 253;
+        --color-sky-400: 96 165 250;
+        --color-sky-500: 59 130 246;
+        --color-sky-600: 37 99 235;
+        --color-sky-700: 29 78 216;
+        --color-sky-800: 30 64 175;
+        --color-sky-900: 30 58 138;
+        --color-sky-950: 24 37 84;
+
+        --color-emerald-200: 167 243 208;
+        --color-emerald-300: 110 231 183;
+        --color-emerald-400: 52 211 153;
+        --color-emerald-500: 16 185 129;
+        --color-emerald-600: 5 150 105;
+        --color-emerald-700: 4 120 87;
+        --color-emerald-800: 6 95 70;
+        --color-emerald-900: 6 78 59;
+        --color-emerald-950: 2 44 34;
+
+        --color-violet-200: 221 214 254;
+        --color-violet-300: 196 181 253;
+        --color-violet-400: 167 139 250;
+        --color-violet-500: 139 92 246;
+        --color-violet-600: 124 58 237;
+        --color-violet-700: 109 40 217;
+        --color-violet-800: 91 33 182;
+        --color-violet-900: 76 29 149;
+        --color-violet-950: 46 16 101;
+
+        --color-amber-200: 254 240 138;
+        --color-amber-300: 253 224 71;
+        --color-amber-400: 251 191 36;
+        --color-amber-500: 245 158 11;
+        --color-amber-600: 217 119 6;
+        --color-amber-700: 180 83 9;
+        --color-amber-800: 146 64 14;
+        --color-amber-900: 120 53 15;
+        --color-amber-950: 69 28 6;
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Exo 2", "sans-serif"],
+              display: ["Orbitron", "sans-serif"],
+            },
+            colors: {
+              slate: {
+                100: "rgb(var(--color-slate-100) / <alpha-value>)",
+                200: "rgb(var(--color-slate-200) / <alpha-value>)",
+                300: "rgb(var(--color-slate-300) / <alpha-value>)",
+                400: "rgb(var(--color-slate-400) / <alpha-value>)",
+                500: "rgb(var(--color-slate-500) / <alpha-value>)",
+                600: "rgb(var(--color-slate-600) / <alpha-value>)",
+                700: "rgb(var(--color-slate-700) / <alpha-value>)",
+                800: "rgb(var(--color-slate-800) / <alpha-value>)",
+                900: "rgb(var(--color-slate-900) / <alpha-value>)",
+                950: "rgb(var(--color-slate-950) / <alpha-value>)",
+              },
+              crimson: {
+                200: "rgb(var(--color-crimson-200) / <alpha-value>)",
+                300: "rgb(var(--color-crimson-300) / <alpha-value>)",
+                400: "rgb(var(--color-crimson-400) / <alpha-value>)",
+                500: "rgb(var(--color-crimson-500) / <alpha-value>)",
+                600: "rgb(var(--color-crimson-600) / <alpha-value>)",
+                700: "rgb(var(--color-crimson-700) / <alpha-value>)",
+                800: "rgb(var(--color-crimson-800) / <alpha-value>)",
+                900: "rgb(var(--color-crimson-900) / <alpha-value>)",
+                950: "rgb(var(--color-crimson-950) / <alpha-value>)",
+              },
+              ember: {
+                300: "rgb(var(--color-ember-300) / <alpha-value>)",
+                400: "rgb(var(--color-ember-400) / <alpha-value>)",
+                500: "rgb(var(--color-ember-500) / <alpha-value>)",
+                600: "rgb(var(--color-ember-600) / <alpha-value>)",
+                700: "rgb(var(--color-ember-700) / <alpha-value>)",
+                800: "rgb(var(--color-ember-800) / <alpha-value>)",
+                900: "rgb(var(--color-ember-900) / <alpha-value>)",
+                950: "rgb(var(--color-ember-950) / <alpha-value>)",
+              },
+              sky: {
+                200: "rgb(var(--color-sky-200) / <alpha-value>)",
+                300: "rgb(var(--color-sky-300) / <alpha-value>)",
+                400: "rgb(var(--color-sky-400) / <alpha-value>)",
+                500: "rgb(var(--color-sky-500) / <alpha-value>)",
+                600: "rgb(var(--color-sky-600) / <alpha-value>)",
+                700: "rgb(var(--color-sky-700) / <alpha-value>)",
+                800: "rgb(var(--color-sky-800) / <alpha-value>)",
+                900: "rgb(var(--color-sky-900) / <alpha-value>)",
+                950: "rgb(var(--color-sky-950) / <alpha-value>)",
+              },
+              emerald: {
+                200: "rgb(var(--color-emerald-200) / <alpha-value>)",
+                300: "rgb(var(--color-emerald-300) / <alpha-value>)",
+                400: "rgb(var(--color-emerald-400) / <alpha-value>)",
+                500: "rgb(var(--color-emerald-500) / <alpha-value>)",
+                600: "rgb(var(--color-emerald-600) / <alpha-value>)",
+                700: "rgb(var(--color-emerald-700) / <alpha-value>)",
+                800: "rgb(var(--color-emerald-800) / <alpha-value>)",
+                900: "rgb(var(--color-emerald-900) / <alpha-value>)",
+                950: "rgb(var(--color-emerald-950) / <alpha-value>)",
+              },
+              violet: {
+                200: "rgb(var(--color-violet-200) / <alpha-value>)",
+                300: "rgb(var(--color-violet-300) / <alpha-value>)",
+                400: "rgb(var(--color-violet-400) / <alpha-value>)",
+                500: "rgb(var(--color-violet-500) / <alpha-value>)",
+                600: "rgb(var(--color-violet-600) / <alpha-value>)",
+                700: "rgb(var(--color-violet-700) / <alpha-value>)",
+                800: "rgb(var(--color-violet-800) / <alpha-value>)",
+                900: "rgb(var(--color-violet-900) / <alpha-value>)",
+                950: "rgb(var(--color-violet-950) / <alpha-value>)",
+              },
+              purple: {
+                200: "rgb(var(--color-violet-200) / <alpha-value>)",
+                300: "rgb(var(--color-violet-300) / <alpha-value>)",
+                400: "rgb(var(--color-violet-400) / <alpha-value>)",
+                500: "rgb(var(--color-violet-500) / <alpha-value>)",
+                600: "rgb(var(--color-violet-600) / <alpha-value>)",
+                700: "rgb(var(--color-violet-700) / <alpha-value>)",
+                800: "rgb(var(--color-violet-800) / <alpha-value>)",
+                900: "rgb(var(--color-violet-900) / <alpha-value>)",
+                950: "rgb(var(--color-violet-950) / <alpha-value>)",
+              },
+              amber: {
+                200: "rgb(var(--color-amber-200) / <alpha-value>)",
+                300: "rgb(var(--color-amber-300) / <alpha-value>)",
+                400: "rgb(var(--color-amber-400) / <alpha-value>)",
+                500: "rgb(var(--color-amber-500) / <alpha-value>)",
+                600: "rgb(var(--color-amber-600) / <alpha-value>)",
+                700: "rgb(var(--color-amber-700) / <alpha-value>)",
+                800: "rgb(var(--color-amber-800) / <alpha-value>)",
+                900: "rgb(var(--color-amber-900) / <alpha-value>)",
+                950: "rgb(var(--color-amber-950) / <alpha-value>)",
+              },
+            },
+            keyframes: {
+              "message-in": {
+                "0%": {
+                  transform: "translateY(20px) scale(0.98)",
+                  opacity: "0",
+                },
+                "100%": { transform: "translateY(0) scale(1)", opacity: "1" },
+              },
+              "pulse-glow": {
+                "0%, 100%": {
+                  boxShadow: "0 0 12px 2px rgb(var(--color-crimson-600) / 0.4)",
+                },
+                "50%": {
+                  boxShadow: "0 0 20px 5px rgb(var(--color-crimson-600) / 0.2)",
+                },
+              },
+            },
+            animation: {
+              "message-in": "message-in 0.4s ease-out forwards",
+              "pulse-glow": "pulse-glow 3s infinite ease-in-out",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        overflow: hidden; /* Prevent page-level scrollbars */
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      }
+      ::selection {
+        background-color: rgb(var(--color-crimson-700));
+        color: rgb(var(--color-slate-100));
+      }
+      /* Custom scrollbar to match gaming theme */
+      .custom-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: rgb(var(--color-slate-700)) rgb(var(--color-slate-900));
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgb(var(--color-slate-900));
+        border-radius: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: rgb(var(--color-slate-700));
+        border-radius: 4px;
+        border: 2px solid rgb(var(--color-slate-900));
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background-color: rgb(var(--color-slate-600));
+      }
+
+      /* Ensure scrollbars are always visible when content overflows */
+      .overflow-y-auto {
+        scrollbar-gutter: stable;
+      }
+      /* Fix for flex containers with overflow */
+      .flex-1.overflow-y-auto {
+        min-height: 0;
+      }
+
+      /* Card glow effect */
+      .card-glow {
+        position: relative;
+        border: 1px solid rgb(var(--color-slate-800));
+      }
+      .card-glow:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px; /* border width */
+        background: radial-gradient(
+          300px at var(--x) var(--y),
+          rgb(var(--color-crimson-600) / 0.3),
+          transparent 80%
+        );
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+      }
+      .card-glow:hover:before {
+        opacity: 1;
+      }
+
+      /* Hexagonal shape for avatars */
+      .shape-hexagon {
+        clip-path: polygon(
+          50% 0%,
+          100% 25%,
+          100% 75%,
+          50% 100%,
+          0% 75%,
+          0% 25%
+        );
+      }
+
+      /* Chat bubble tails */
+      .chat-bubble-left::after {
+        content: "";
+        position: absolute;
+        top: 14px;
+        left: -8px;
+        width: 0;
+        height: 0;
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent;
+        border-right: 8px solid rgb(var(--color-slate-800));
+      }
+
+      .chat-bubble-right::after {
+        content: "";
+        position: absolute;
+        top: 14px;
+        right: -8px;
+        width: 0;
+        height: 0;
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent;
+        border-left: 8px solid rgb(var(--color-slate-700));
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://aistudiocdn.com/react@^19.1.1",
+          "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+          "react/": "https://aistudiocdn.com/react@^19.1.1/",
+          "@google/genai": "https://aistudiocdn.com/@google/genai@^1.21.0",
+          "zustand": "https://aistudiocdn.com/zustand@^4.5.4",
+          "zustand/middleware": "https://aistudiocdn.com/zustand@^4.5.4/middleware.js",
+          "zustand/": "https://aistudiocdn.com/zustand@^5.0.8/",
+          "framer-motion": "https://aistudiocdn.com/framer-motion@^11.3.19",
+          "lucide-react": "https://aistudiocdn.com/lucide-react@^0.417.0",
+          "react-markdown": "https://aistudiocdn.com/react-markdown@^9.0.1",
+          "remark-gfm": "https://aistudiocdn.com/remark-gfm@^4.0.0"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body class="bg-slate-950 text-slate-100 leading-loose">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
